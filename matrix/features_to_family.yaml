@@ -117,11 +117,6 @@ mappings:
   cpu_family: zen5
   gpu_family: sm89
 - features:
-  - rtx2070
-  - skylake_avx512
-  cpu_family: skylake_avx512
-  gpu_family: sm75
-- features:
   - rtx6000
   - sapphirerapids
   cpu_family: sapphirerapids
@@ -139,12 +134,6 @@ mappings:
   - skylake_avx512
   cpu_family: skylake_avx512
   gpu_family: cpu
-- features:
-  - skylake_avx512
-  - titan_rtx
-  - titan_xp
-  cpu_family: skylake_avx512
-  gpu_family: sm75
 - features:
   - x86_64_v4
   cpu_family: x86_64_v4
