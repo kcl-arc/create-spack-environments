@@ -20,85 +20,73 @@ spack:
       enable:
       - tcl
       roots:
-        tcl: /software/spack_v1_2_1/install/modules/env-zen4-sm100/
+        tcl: /software/spack_v1_2_1/install/modules/env-skylake_avx512-cpu/
   packages:
     all:
       require:
-      - target=zen4
+      - target=skylake_avx512
     c:
-      require:
-      - any_of:
-        - gcc target=zen4
-        - nvhpc target=zen4
+      require: gcc target=skylake_avx512
       prefer:
-      - gcc@13.4.0
+      - gcc@12.5.0
     cxx:
-      require:
-      - any_of:
-        - gcc target=zen4
-        - nvhpc target=zen4
+      require: gcc target=skylake_avx512
       prefer:
-      - gcc@13.4.0
+      - gcc@12.5.0
     fortran:
-      require:
-      - any_of:
-        - gcc target=zen4
-        - nvhpc target=zen4
+      require: gcc target=skylake_avx512
       prefer:
-      - gcc@13.4.0
+      - gcc@12.5.0
     llvm:
-      require: target=zen4
+      require: target=skylake_avx512
       version:
-      - 18.1.8
+      - 15.0.7
     clang:
-      require: target=zen4
+      require: target=skylake_avx512
       version:
-      - 18.1.8
+      - 15.0.7
     intel-oneapi-compilers:
-      require: target=zen4
+      require: target=skylake_avx512
     boost:
-      require: '@1.77: target=zen4'
+      require: '@1.77:  target=skylake_avx512'
     libxml2:
-      require: '@2.13.9 target=zen4'
+      require: '@2.13.9 target=skylake_avx512'
     petsc:
-      require: +batch target=zen4
+      require: +batch target=skylake_avx512
     mctc-lib:
-      require: '@0.5.1: target=zen4'
+      require: '@0.5.1: target=skylake_avx512'
     xtb:
-      require: ~tblite target=zen4
+      require: ~tblite target=skylake_avx512
     curl:
-      require: +libidn2 target=zen4
+      require: +libidn2 target=skylake_avx512
     openmpi:
       require:
-      - target=zen4
+      - target=skylake_avx512
     r:
       require:
-      - target=zen4
+      - target=skylake_avx512
+    node-js:
+      require: '@:22 target=skylake_avx512'
     gcc:
       externals:
-      - spec: gcc@14.3.1 target=zen4 languages:='c,c++,fortran'
+      - spec: gcc@14.3.1 target=skylake_avx512 languages:='c,c++,fortran'
         prefix: /usr
         extra_attributes:
           compilers:
             c: /usr/bin/gcc
             cxx: /usr/bin/g++
             fortran: /usr/bin/gfortran
-      - spec: gcc@13.4.0 target=zen4 languages:='c,c++,fortran'
-        prefix: /software/spack_v1_2_1/install/apps/linux-almalinux10-zen4/gcc-14.3.1/gcc-13.4.0-lv6yyoj5u5v7trjt667nddsoaj5xo7sf
+      - spec: gcc@12.5.0 target=skylake_avx512 languages:='c,c++,fortran'
+        prefix: /software/spack_v1_2_1/install/apps/linux-almalinux10-skylake_avx512/gcc-14.3.1/gcc-12.5.0-ppqz6sdptd563qh25zrqe47vy2sw4utm
         extra_attributes:
           compilers:
-            c: /software/spack_v1_2_1/install/apps/linux-almalinux10-zen4/gcc-14.3.1/gcc-13.4.0-lv6yyoj5u5v7trjt667nddsoaj5xo7sf/bin/gcc
-            cxx: /software/spack_v1_2_1/install/apps/linux-almalinux10-zen4/gcc-14.3.1/gcc-13.4.0-lv6yyoj5u5v7trjt667nddsoaj5xo7sf/bin/g++
-            fortran: /software/spack_v1_2_1/install/apps/linux-almalinux10-zen4/gcc-14.3.1/gcc-13.4.0-lv6yyoj5u5v7trjt667nddsoaj5xo7sf/bin/gfortran
+            c: /software/spack_v1_2_1/install/apps/linux-almalinux10-skylake_avx512/gcc-14.3.1/gcc-12.5.0-ppqz6sdptd563qh25zrqe47vy2sw4utm/bin/gcc
+            cxx: /software/spack_v1_2_1/install/apps/linux-almalinux10-skylake_avx512/gcc-14.3.1/gcc-12.5.0-ppqz6sdptd563qh25zrqe47vy2sw4utm/bin/g++
+            fortran: /software/spack_v1_2_1/install/apps/linux-almalinux10-skylake_avx512/gcc-14.3.1/gcc-12.5.0-ppqz6sdptd563qh25zrqe47vy2sw4utm/bin/gfortran
     cuda:
-      version:
-      - '13.3'
-    lammps:
-      variants: +cuda cuda_arch=100
-    nccl:
-      variants: +cuda cuda_arch=100
+      buildable: false
   specs:
-  - gcc@13.4.0
+  - gcc@12.5.0
   - gcc@11.5.0
   - cmake@3.31.11
   - curl
@@ -171,7 +159,6 @@ spack:
   - plink2
   - postgresql +client_only
   - py-gsutil
-  - py-multiqc
   - py-mysql-connector-python
   - samtools
   - shapeit4
@@ -208,6 +195,7 @@ spack:
   - susiex
   - vbz-compression
   - xplor-nih
+  - qctool
   - ic
   - mitoscape
   - novactf
@@ -232,41 +220,6 @@ spack:
   - r-sp
   - rename
   - rsem
-  - rstudio ^r +X +rmath
-  - awscli-v2
-  - bracken
-  - crest
-  - gaussian-avx@09-E
-  - gaussian-avx@16-C
-  - gaussian-avx2@16-C
-  - gaussian-sse4@09-E
-  - gaussian-sse4@16-C
-  - geomxngspipeline
-  - gurobi
-  - imagemagick +ghostscript
-  - kraken2@2.17.1
-  - mathematica@14.0.0
-  - matlab@R2024b
-  - matlab@R2022a
-  - nbo
-  - nwchem +openmp
-  - opencarp
-  - openfoam
-  - orca@6.0.1
-  - prsice
-  - psi4
-  - py-htseq@2.1.2
-  - py-umi-tools
-  - qtltools
-  - ruby
-  - salmon
-  - snptest
-  - sox
-  - spaceranger
-  - sra-tools
-  - sumo
-  - warpx
-  - xtb
   - python
   - perl
   - openjdk
@@ -282,20 +235,7 @@ spack:
   - go
   - rust
   - llvm
-  - nvhpc@26.3 ~blas ~lapack ~mpi
-  - cuda@13.3
-  - cudnn@9.21.0.82-13
-  - cuda@12.9
-  - cudnn@9.21.0.82-12
-  - namd@3.0.2 +cuda cuda_arch=100 ^cuda@12
-  - dorado +cuda cuda_arch=100
-  - py-boltz +cuda ^py-torch+cuda cuda_arch=100
-  - aretomo
-  - cellranger@7.2.0
-  - motioncor2
-  - lammps +cuda cuda_arch=100
-  - gromacs@2026.1 +mpi +cuda cuda_arch=100
-  - magma +fortran +shared +cuda cuda_arch=100
-  - py-tensorflow +nccl +cuda cuda_arch=100
-  - quantum-espresso@7.5 +cuda cuda_arch=100 ^[virtuals=blas,lapack] openblas ^[virtuals=fftw-api]
-    fftw ^[virtuals=scalapack] netlib-scalapack %c=gcc ^openmpi@5.0.8 %c,cxx,fortran=nvhpc
+  - quantum-espresso@7.5 ^[virtuals=blas,lapack] openblas ^[virtuals=fftw-api] fftw
+    ^[virtuals=scalapack] netlib-scalapack ^openmpi@5.0.8
+  - gromacs@2026.1 +mpi ~cuda ^[virtuals=blas,lapack] openblas ^[virtuals=fftw-api]
+    fftw ^openmpi@5.0.8
