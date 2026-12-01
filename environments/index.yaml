@@ -71,6 +71,12 @@ environments:
   resource_arch: sapphirerapids_sm90
   source: generated
   enabled: true
+- name: env-skylake_avx512-cpu
+  manifest: environments/generated/env-skylake_avx512-cpu/spack.yaml
+  constraint: skylake_avx512
+  resource_arch: skylake_avx512_cpu
+  source: generated
+  enabled: true
 - name: env-skylake_avx512-sm75
   manifest: environments/generated/env-skylake_avx512-sm75/spack.yaml
   constraint: skylake_avx512
@@ -123,12 +129,6 @@ environments:
   manifest: environments/generated/env-zen4-cpu/spack.yaml
   constraint: zen4
   resource_arch: zen4_cpu
-  source: generated
-  enabled: true
-- name: env-zen4-sm100
-  manifest: environments/generated/env-zen4-sm100/spack.yaml
-  constraint: zen4
-  resource_arch: zen4_sm100
   source: generated
   enabled: true
 - name: env-zen4-sm80
